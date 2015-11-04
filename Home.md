@@ -10,9 +10,9 @@ $ 4.0.4-301.fc22.x86_64 # Fedora 22??
 * Upgrade to <a href="https://blog.docker.com/2015/11/docker-1-9-production-ready-swarm-multi-host-networking/" target="_blank">Docker 1.9</a>  
 
 ## Proposed minor changes
-### in [Docker Introduction](http://nkhare.github.io/data_and_network_containers/Docker_Introduction/) update
+### proposed updates in [Docker Introduction](http://nkhare.github.io/data_and_network_containers/Docker_Introduction/) 
 
-Once an system is working properly it can be saved, exported, compressed and shipped to somewhere else. There it can be imported again and run AS-IS.
+Once an system is working properly it can be saved, exported, compressed and shipped to somewhere else. There it can be imported and run.
 * Creating an image from container
 ```
 docker run -idt  --name busyboxC busybox /bin/sh
@@ -35,14 +35,13 @@ docker images                                           # the image has been rem
 docker load -i mybusybox.tar.xz                         # automatically decompresses 
 docker images                                           # Notice the SAME Image Id as previous 
 ```
-_Optionally_ import `mybusybox.tar.xz` on labvm-2
 
 * Building image from Dockerfile
 ```
 echo "FROM docker.io/centos" > Dockerfile
 echo "RUN date > ~/date" >> Dockerfile
 cat Dockerfile
-docker build -t centoswithdate .                         # last parameter '.' is path to Dockerfile
+docker build -t centoswithdate .                         # last parameter '.' is (required) path to Dockerfile
 docker run -it --rm centoswithdate bash -c "cat ~/date"  # notice time of build 
 docker build -t centoswithdate .                         # same image ID 
 docker run -it --rm centoswithdate bash -c "cat ~/date"  # therefore date/time NOT updated
@@ -51,5 +50,7 @@ docker build -t centoswithdate .                         # new image ID
 docker run -it --rm centoswithdate bash -c "cat ~/date"  # new date/time
 docker rmi centoswithdate
 ```
+_Optionally_ on labvm-2 use `mybusybox.tar.xz` and `Dockerfile` to create running docker containers
 
-* 
+### proposed updates in [Docker Networking](http://nkhare.github.io/data_and_network_containers/networking/) 
+In Docker 1.9 <a href="http://docs.docker.com/engine/userguide/networking/dockernetworks/" target="_blank">new commands</a> like `docker network ls`
