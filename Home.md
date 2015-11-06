@@ -35,6 +35,8 @@ docker images                         # the image has been removed
 docker load -i mybusybox.tar.xz       # automatically decompresses 
 docker images                         # Notice the SAME Image Id as previous 
 ```
+_Optionally_ on labvm-2 use `mybusybox.tar.xz` and `Dockerfile` to create running docker containers
+
 
 * Building image from Dockerfile
 ```
@@ -43,14 +45,23 @@ echo "RUN date > ~/date" >> Dockerfile
 cat Dockerfile
 docker build -t centoswithdate .       # last parameter '.' is path to Dockerfile
 docker run -it --rm centoswithdate bash -c "cat ~/date"  # notice time of build 
-docker build -t centoswithdate .                         # same image ID 
+docker build -t centoswithdate .       # build but nothing has changed 
 docker run -it --rm centoswithdate bash -c "cat ~/date"  # date/time NOT updated
 docker rmi centoswithdate
 docker build -t centoswithdate .                         # new image ID
 docker run -it --rm centoswithdate bash -c "cat ~/date"  # new date/time
+```
+
+* we update our image, eg add some code or a new library
+```
+echo "RUN date > ~/date2" >> Dockerfile
+docker build -t centoswithdate .
+docker run -it --rm centoswithdate bash -c "cat ~/date && cat ~/date2"
+docker images -a                        # second layer with tag :latest
 docker rmi centoswithdate
 ```
-_Optionally_ on labvm-2 use `mybusybox.tar.xz` and `Dockerfile` to create running docker containers
+Pro tip :+1: <a href="https://medium.com/@mccode/the-misunderstood-docker-tag-latest-af3babfd6375" target="_blank">The misunderstood Docker tag: latest</a> and why you should have the discipline of versioning your tags. 
+
 
 ### proposed updates in [Docker Networking](http://nkhare.github.io/data_and_network_containers/networking/) 
 In Docker 1.9 <a href="http://docs.docker.com/engine/userguide/networking/dockernetworks/" target="_blank">new commands</a> like `docker network ls`
