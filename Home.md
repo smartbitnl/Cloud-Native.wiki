@@ -21,19 +21,19 @@ docker images
 ```
 * Save an image to file
 ```
-docker save -o mybusybox.tar linux/mybusybox            # save as a tar-ball
-docker save linux/mybusybox | xz >mybusybox.tar.xz      # save and compress
-ls -l mybusybox*                                        # notice the compression of the xz file
+docker save -o mybusybox.tar linux/mybusybox       # save as a tar-ball
+docker save linux/mybusybox | xz >mybusybox.tar.xz # save and compress
+ls -l mybusybox*                                   # notice the compression of the xz file
 ```
 * Removing an image
 ```
-docker rmi linux/mybusybox                              # ReMove Image
-docker images                                           # the image has been removed
+docker rmi linux/mybusybox            # ReMove Image
+docker images                         # the image has been removed
 ```
 * load a file image
 ```
-docker load -i mybusybox.tar.xz                         # automatically decompresses 
-docker images                                           # Notice the SAME Image Id as previous 
+docker load -i mybusybox.tar.xz       # automatically decompresses 
+docker images                         # Notice the SAME Image Id as previous 
 ```
 
 * Building image from Dockerfile
@@ -41,10 +41,10 @@ docker images                                           # Notice the SAME Image 
 echo "FROM docker.io/centos" > Dockerfile
 echo "RUN date > ~/date" >> Dockerfile
 cat Dockerfile
-docker build -t centoswithdate .                         # last parameter '.' is (required) path to Dockerfile
+docker build -t centoswithdate .       # last parameter '.' is path to Dockerfile
 docker run -it --rm centoswithdate bash -c "cat ~/date"  # notice time of build 
 docker build -t centoswithdate .                         # same image ID 
-docker run -it --rm centoswithdate bash -c "cat ~/date"  # therefore date/time NOT updated
+docker run -it --rm centoswithdate bash -c "cat ~/date"  # date/time NOT updated
 docker rmi centoswithdate
 docker build -t centoswithdate .                         # new image ID
 docker run -it --rm centoswithdate bash -c "cat ~/date"  # new date/time
