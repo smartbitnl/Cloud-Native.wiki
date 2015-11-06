@@ -23,7 +23,7 @@ docker images
 ```
 docker save -o mybusybox.tar linux/mybusybox       # save as a tar-ball
 docker save linux/mybusybox | xz >mybusybox.tar.xz # save and compress
-ls -l mybusybox*                                   # notice the compression of the xz file
+ls -l mybusybox*                      # notice the compression of the xz file
 ```
 * Removing an image
 ```
