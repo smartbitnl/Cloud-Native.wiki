@@ -50,7 +50,7 @@ docker build -t centoswithdate .                         # new image ID
 docker run -it --rm centoswithdate bash -c "cat ~/date"  # new date/time
 ```
 
-* we update our image, eg add some code or a new library
+* we update our image by adding a new layer, eg add some code or a new library
 ```
 echo "RUN date > ~/date2" >> Dockerfile
 docker build -t centoswithdate .
