@@ -35,8 +35,6 @@ docker images                         # the image has been removed
 docker load -i mybusybox.tar.xz       # automatically decompresses 
 docker images                         # Notice the SAME Image Id as previous 
 ```
-_Optionally_ on labvm-2 use `mybusybox.tar.xz` and `Dockerfile` to create running docker containers
-
 
 * Building image from Dockerfile
 ```
@@ -62,6 +60,7 @@ docker rmi centoswithdate
 ```
 Pro tip :+1: <a href="https://medium.com/@mccode/the-misunderstood-docker-tag-latest-af3babfd6375" target="_blank">The misunderstood Docker tag: latest</a> and why you should have the discipline of versioning your tags. 
 
+_Optionally_ on labvm-2 use `mybusybox.tar.xz` and `Dockerfile` to create running docker containers
 
 ### proposed updates in [Docker Networking](http://nkhare.github.io/data_and_network_containers/networking/) 
 In Docker 1.9 <a href="http://docs.docker.com/engine/userguide/networking/dockernetworks/" target="_blank">new commands</a> like `docker network ls`
