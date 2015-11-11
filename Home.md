@@ -65,6 +65,8 @@ _Optionally_ on labvm-2 use `mybusybox.tar.xz` and `Dockerfile` to create runnin
 ### proposed updates in [Docker Networking](http://nkhare.github.io/data_and_network_containers/networking/) 
 In Docker 1.9 <a href="http://docs.docker.com/engine/userguide/networking/dockernetworks/" target="_blank">new commands</a> like `docker network ls`
 
+<a href="https://github.com/projectcalico/calico-docker/blob/master/docs/getting-started/VagrantCoreOS.md" target="_blank">Calico & CoreOS</a>
+
 * show bridge networks on docker host
 ```
 docker network ls
