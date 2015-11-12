@@ -1,15 +1,14 @@
 # Cloud Native course
-##proposed major changes
-* Upgrade to <a href="https://getfedora.org/en/cloud/download/docker.html" target="_blank">Fedora 23</a>
-```
-curl -L https://download.fedoraproject.org/pub/fedora/linux/releases/23/Docker/x86_64/Fedora-Docker-Base-23-20151030.x86_64.tar.xz > Fedora-Docker-Base-23-20151030.x86_64.tar.xz
-docker load -i Fedora-Docker-Base-23-20151030.x86_64.tar.xz
-docker run -it --rm Fedora-Docker-Base-23-20151030.x86_64.tar.xz bash -c "uname -r"
-$ 4.0.4-301.fc22.x86_64 # Fedora 22??
-```
-* Upgrade to <a href="https://blog.docker.com/2015/11/docker-1-9-production-ready-swarm-multi-host-networking/" target="_blank">Docker 1.9</a>  
 
-## Proposed minor changes
+### proposed updates in [Setup](http://nkhare.github.io/data_and_network_containers/Setup/) 
+* Get the Vagrant file for building <a href="https://getfedora.org/en/cloud/download/docker.html" target="_blank">Fedora 23</a> with <a href="https://blog.docker.com/2015/11/docker-1-9-production-ready-swarm-multi-host-networking/" target="_blank">Docker 1.9</a> 
+
+```
+vagrant plugin install vagrant-vbguest #automatically install/update VirtualBox Guest Additions 
+mkdir course ; cd $_                   # create a course directory and go into it 
+wget -q --backups=10 https://raw.githubusercontent.com/smartbitnl/Cloud-Native/master/Vagrantfile
+```
+
 ### proposed updates in [Docker Introduction](http://nkhare.github.io/data_and_network_containers/Docker_Introduction/) 
 
 Once an system is working properly it can be saved, exported, compressed and shipped to somewhere else. There it can be imported and run.
@@ -62,8 +61,16 @@ Pro tip :+1: <a href="https://medium.com/@mccode/the-misunderstood-docker-tag-la
 
 _Optionally_ on labvm-2 use `mybusybox.tar.xz` and `Dockerfile` to create running docker containers
 
-### proposed updates in [Docker Networking](http://nkhare.github.io/data_and_network_containers/networking/) 
+### proposed updates in [Docker Libnetwork](http://nkhare.github.io/data_and_network_containers/libnetwork/) 
 In Docker 1.9 <a href="http://docs.docker.com/engine/userguide/networking/dockernetworks/" target="_blank">new commands</a> like `docker network ls`
+
+###Calico as a libnetwork plugin
+The new network driver is used by Project Calico, that uses BGP
+
+Steps
+
+1. [Project Calico Environment setup](https://github.com/projectcalico/calico-docker/blob/v0.10.0/docs/getting-started/libnetwork/EnvironmentSetup.md)
+1. [demonstration of Calico libnetwork plugin](https://github.com/projectcalico/calico-docker/blob/v0.10.0/docs/getting-started/libnetwork/Demonstration.md) 
 
 <a href="https://github.com/projectcalico/calico-docker/blob/master/docs/getting-started/VagrantCoreOS.md" target="_blank">Calico & CoreOS</a>
 
