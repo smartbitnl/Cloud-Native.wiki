@@ -67,6 +67,12 @@ In Docker 1.9 <a href="http://docs.docker.com/engine/userguide/networking/docker
 ###Calico as a libnetwork plugin
 The new network driver is used by Project Calico, that uses BGP
 
+Calico can provide networking for containers in a Docker environment. Each container gets its
+own IP and fine grain security policy. In addition, Calico can be deployed
+**without** _encapsulation or overlays_ to provide high performance at massive
+scales. For more information on Project Calico see
+http://www.projectcalico.org/learn/.
+
 Steps
 
 1. [Project Calico Environment setup](https://github.com/projectcalico/calico-docker/blob/v0.10.0/docs/getting-started/libnetwork/EnvironmentSetup.md)
