@@ -57,9 +57,23 @@ docker run -it --rm centoswithdate bash -c "cat ~/date && cat ~/date2"
 docker images -a                        # second layer with tag :latest
 docker rmi centoswithdate
 ```
-Pro tip :star2: <a href="https://medium.com/@mccode/the-misunderstood-docker-tag-latest-af3babfd6375" target="_blank">The misunderstood Docker tag: latest</a> and why you should have the discipline of versioning your tags. 
+
+* remove all running machines 
+```
+docker rm -f `docker ps -a -q`
+```
+
+Pro tip :+1: <a href="https://medium.com/@mccode/the-misunderstood-docker-tag-latest-af3babfd6375" target="_blank">The misunderstood Docker tag: latest</a> and why you should have the discipline of versioning your tags. 
 
 _Optionally_ on labvm-2 use `mybusybox.tar.xz` and `Dockerfile` to create running docker containers
+
+### proposed updates in [Docker networking](http://nkhare.github.io/data_and_network_containers/networking/)
+
+```
+docker run -it centos ip route ls
+docker run -it --rm --net=host centos bash -c "ip route ls ;ip a | grep -A 2 'state UP'"
+docker run -it --rm centos bash -c "ip route ls ;ip a | grep -A 2 'state UP'"
+```
 
 ### proposed updates in [Docker Libnetwork](http://nkhare.github.io/data_and_network_containers/libnetwork/) 
 In Docker 1.9 <a href="http://docs.docker.com/engine/userguide/networking/dockernetworks/" target="_blank">new commands</a> like `docker network ls`
