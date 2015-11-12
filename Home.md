@@ -57,7 +57,7 @@ docker run -it --rm centoswithdate bash -c "cat ~/date && cat ~/date2"
 docker images -a                        # second layer with tag :latest
 docker rmi centoswithdate
 ```
-Pro tip :+1: <a href="https://medium.com/@mccode/the-misunderstood-docker-tag-latest-af3babfd6375" target="_blank">The misunderstood Docker tag: latest</a> and why you should have the discipline of versioning your tags. 
+Pro tip :star2: <a href="https://medium.com/@mccode/the-misunderstood-docker-tag-latest-af3babfd6375" target="_blank">The misunderstood Docker tag: latest</a> and why you should have the discipline of versioning your tags. 
 
 _Optionally_ on labvm-2 use `mybusybox.tar.xz` and `Dockerfile` to create running docker containers
 
