@@ -84,4 +84,5 @@ Steps
 ```
 docker network ls
 docker network inspect `docker network ls -q`
+sudo iptables --list
 ```
