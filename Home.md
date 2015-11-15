@@ -108,3 +108,26 @@ docker network ls
 docker network inspect `docker network ls -q`
 sudo iptables --list
 ```
+
+## proposed new chapter **CI/CD**
+### using github on OS X
+1. create an account at [github](github.com)
+1. assume you have OS X and OS X developer tools installed. In terminal `git --version` should show `git version 2.4.9 (Apple Git-60)` or later
+1. if `ssh-add -l` shows `The agent has no identities.`
+ * create an private-public keypair for your github account
+ ```bash
+ $ kdajhlfakFD,BDFFDA # CREATE KEY PAIR in file ~/.ssh/github_rsa
+ $ ssh-add ~/.ssh/github_rsa
+ Enter passphrase for /Users/<yourname>/.ssh/github_rsa:
+ Identity added: /Users/<yourname>/.ssh/github_rsa (/Users/<yourname>/.ssh/github_rsa)
+ $ pbcopy <~/.ssh/github_rsa.pub   # copy public key in clipboard
+  ```
+  * go to github in your browser and follow these procedures ......
+  * then verify access to github using
+
+  ```bash
+  $ ssh -T git@github.com
+  Hi <your_github_name>! You've successfully authenticated, but GitHub does not provide shell access.
+  $ git config --global push.default simple          # default, get rid of message
+  
+  ```
