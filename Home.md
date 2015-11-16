@@ -129,5 +129,6 @@ sudo iptables --list
   $ ssh -T git@github.com
   Hi <your_github_name>! You've successfully authenticated, but GitHub does not provide shell access.
   $ git config --global push.default simple          # default, get rid of message
-  
+
   ```
+1. test
