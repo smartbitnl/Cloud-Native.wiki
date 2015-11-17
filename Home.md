@@ -112,38 +112,46 @@ sudo iptables --list
 ## proposed new chapter **CI/CD**
 ### using github on OS X
 1. create an account at [github](github.com). Use your Password Vault to generate a password, eg 1Password
-1. have git installed, either through
+1. have git installed, either way. [Troubleshooting git versions](http://michaelcrump.net/step-by-step-how-to-update-git/)
   * [Xcode](https://developer.apple.com/downloads/index.action). `git --version` will show `git version x.y.z (Apple Git-xx)`
   * [GitHub site](http://git-scm.com/download/mac). `git --version` will show `git version x.y.z`
 
-There are two ways to authenticate to GitHub
-  * _native_ https using GitHub username. The password can be stored in OSX keyvault
-  * SSH with a private-public keypair. The password to the private key can be store in the OSX keyvault   
+There are <a href="https://help.github.com/articles/which-remote-url-should-i-use/" target="_blank">two ways to clone GitHub</a>. Each has it own way to authenticate:
+  1. _native_ https using GitHub username. The GitHub password can be stored in OSX keyvault
+  1. SSH with a private-public keypair. The password to the private key can be store in the OSX keyvault   
 
-### OSX option 1: SSH with private-public keypair
-  TO DO
+### OSX option 1: GitHub native over https
+   see https://help.github.com/articles/caching-your-github-password-in-git/
 
 ### OSX option 2: SSH with private-public keypair
+Assuming that `ssh-add -l` shows `The agent has no identities.`
 
-if `ssh-add -l` shows `The agent has no identities.`
- * create an private-public keypair for your github account
- * use your Password Vault to generate & store the password & the private-key, eg 1Password  
- ```bash
- $ ssh-keygen -t rsa -f ~/.ssh/github_rsa -C "your_email@youremail.com" # CREATE KEY PAIR in file ~/.ssh/github_rsa
- $ ssh-add ~/.ssh/github_rsa
- Enter passphrase for /Users/<yourname>/.ssh/github_rsa:
- Identity added: /Users/<yourname>/.ssh/github_rsa (/Users/<yourname>/.ssh/github_rsa)
- $ pbcopy <~/.ssh/github_rsa.pub   # copy public key in clipboard
-  ```
-  * attach (or paste) the private-key in the Password Vault in the same location where you stored the password to the private-key
-  * go to github in your browser and follow these procedures ......
-  * then verify access to github using
+* TIP: use your Password Vault to generate a passphrase for the Private key.  
+* create an private-public keypair for your github account:
+```bash
+ssh-keygen -t rsa -b 4096 -f ~/.ssh/github_rsa -C "your_email@youremail.com" # CREATE KEY PAIR in file ~/.ssh/github_rsa
+```
 
+  output:
   ```bash
-  $ ssh -T git@github.com
-  Hi <your_github_name>! You ve successfully authenticated, but GitHub does not provide shell access.
-  $ git config --global push.default simple          # default, get rid of message
-
+  Enter passphrase for /Users/<yourname>/.ssh/github_rsa:
+  Identity added: /Users/<yourname>/.ssh/github_rsa (/Users/<yourname>/.ssh/github_rsa)
   ```
-  * pull code with `git pull git@github.com:<repository>/project/etc`
-  * push code using `git commit -am 'comment'`
+* some housekeeping so that
+```bash
+ssh-add ~/.ssh/github_rsa
+cat >~/.ssh/config <<-EOF
+Host github.com
+    HostName github.com
+    User git
+    IdentityFile ~/.ssh/github_rsa
+EOF
+ssh -G github.com | grep git                # verify ~/.ssh/config
+git config --global push.default simple     # default, get rid of message
+pbcopy <~/.ssh/github_rsa.pub               # copy public key in clipboard
+```
+* attach (or paste) the private-key file in the Password Vault
+* Add the private key to your <a href="GitHub account" target="_blank">https://github.com/login</a> as described in <a href="https://help.github.com/articles/generating-ssh-keys/#step-4-add-your-ssh-key-to-your-account" target="_blank">Step 4</a>.
+* verify access with `ssh -T git@github.com` output `Hi <your_github_name>! You ve successfully authenticated, but GitHub does not provide shell access.`
+* pull code with `git pull git@github.com:<repository>/project/etc`
+* push code should work normal `git commit -am 'comment'; git push origin master`
