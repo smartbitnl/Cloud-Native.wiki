@@ -102,7 +102,7 @@ Steps
 
 <a href="https://github.com/projectcalico/calico-docker/blob/master/docs/getting-started/VagrantCoreOS.md" target="_blank">Calico & CoreOS</a>
 
-* show bridge networks on docker host
+* show _bridge_ networks on docker host
 ```bash
 docker network ls
 docker network inspect `docker network ls -q`
@@ -111,24 +111,39 @@ sudo iptables --list
 
 ## proposed new chapter **CI/CD**
 ### using github on OS X
-1. create an account at [github](github.com)
-1. assume you have OS X and OS X developer tools installed. In terminal `git --version` should show `git version 2.4.9 (Apple Git-60)` or later
-1. if `ssh-add -l` shows `The agent has no identities.`
+1. create an account at [github](github.com). Use your Password Vault to generate a password, eg 1Password
+1. have git installed, either through
+  * [Xcode](https://developer.apple.com/downloads/index.action). `git --version` will show `git version x.y.z (Apple Git-xx)`
+  * [GitHub site](http://git-scm.com/download/mac). `git --version` will show `git version x.y.z`
+
+There are two ways to authenticate to GitHub
+  * _native_ https using GitHub username. The password can be stored in OSX keyvault
+  * SSH with a private-public keypair. The password to the private key can be store in the OSX keyvault   
+
+### OSX option 1: SSH with private-public keypair
+  TO DO
+
+### OSX option 2: SSH with private-public keypair
+
+if `ssh-add -l` shows `The agent has no identities.`
  * create an private-public keypair for your github account
+ * use your Password Vault to generate & store the password & the private-key, eg 1Password  
  ```bash
- $ kdajhlfakFD,BDFFDA # CREATE KEY PAIR in file ~/.ssh/github_rsa
+ $ ssh-keygen -t rsa -f ~/.ssh/github_rsa -C "your_email@youremail.com" # CREATE KEY PAIR in file ~/.ssh/github_rsa
  $ ssh-add ~/.ssh/github_rsa
  Enter passphrase for /Users/<yourname>/.ssh/github_rsa:
  Identity added: /Users/<yourname>/.ssh/github_rsa (/Users/<yourname>/.ssh/github_rsa)
  $ pbcopy <~/.ssh/github_rsa.pub   # copy public key in clipboard
   ```
+  * attach (or paste) the private-key in the Password Vault in the same location where you stored the password to the private-key
   * go to github in your browser and follow these procedures ......
   * then verify access to github using
 
   ```bash
   $ ssh -T git@github.com
-  Hi <your_github_name>! You've successfully authenticated, but GitHub does not provide shell access.
+  Hi <your_github_name>! You ve successfully authenticated, but GitHub does not provide shell access.
   $ git config --global push.default simple          # default, get rid of message
 
   ```
-1. test
+  * pull code with `git pull git@github.com:<repository>/project/etc`
+  * push code using `git commit -am 'comment'`
