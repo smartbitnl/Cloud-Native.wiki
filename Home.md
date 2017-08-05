@@ -129,7 +129,7 @@ Assuming that `ssh-add -l` shows `The agent has no identities.`
 * TIP: use your Password Vault to generate a passphrase for the Private key.  
 * create an private-public keypair for your github account:
 ```bash
-ssh-keygen -t rsa -b 4096 -f ~/.ssh/github_rsa -C "your_email@youremail.com" # CREATE KEY PAIR in file ~/.ssh/github_rsa
+ssh-keygen -t ed25519 -b 4096 -f ~/.ssh/github_ed25519 -C "your_email@youremail.com" # CREATE KEY PAIR in file ~/.ssh/github_ed25519
 ```
 
   output:
