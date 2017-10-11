@@ -147,7 +147,7 @@ Host github.com
     IdentityFile ~/.ssh/github_rsa
 EOF
 ssh -G github.com | grep git                # verify ~/.ssh/config
-git config --global push.default simple     # default, get rid of message
+git config --global push.default current    # default, get rid of message
 pbcopy <~/.ssh/github_rsa.pub               # copy public key in clipboard
 ```
 * attach (or paste) the private-key file in the Password Vault
